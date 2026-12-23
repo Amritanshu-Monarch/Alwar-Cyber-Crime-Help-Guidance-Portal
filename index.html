@@ -890,8 +890,56 @@
 
     // Direct WhatsApp Redirection to Alwar Police Cyber Control Room
     function openWhatsApp() {
-      const message = encodeURIComponent("Hello Alwar Cyber Police, I need guidance regarding a cyber incident/fraud.");
-      window.open(`https://wa.me/918764874306?text=${message}`, '_blank');
+      // Hindi WhatsApp draft formatted with single asterisks for WhatsApp bold text
+      const hindiMessage = [
+        "*पीड़ित की जानकारी*",
+        "",
+        "1. नाम एवं पिता का नाम: ",
+        "2. जन्म तिथि (DOB): ",
+        "3. मोबाइल नंबर: ",
+        "4. आधार कार्ड की फोटो: ",
+        "5. पूरा पता, पिन कोड एवं संबंधित पुलिस थाना: ",
+        "",
+        "*बैंक खाता (जिससे राशि कटी है)*",
+        "6. खाता संख्या: ",
+        "7. बैंक का नाम: ",
+        "",
+        "*संदिग्ध (Suspect) की जानकारी*",
+        "8. मोबाइल नंबर / खाता नंबर (यदि उपलब्ध हो): ",
+        "",
+        "*लेन-देन का विवरण (Transaction Details)*",
+        "9. Transaction Screenshot (जिसमें UTR/Reference Number, दिनांक एवं राशि स्पष्ट दिखाई दे): ",
+        "",
+        "*इसके अतिरिक्त, आपके साथ जिस प्रकार का साइबर फ्रॉड हुआ है, उसकी एक संक्षिप्त लिखित एप्लीकेशन भी भेजें।*"
+      ].join("\n");
+
+      // Matching English WhatsApp draft
+      const englishMessage = [
+        "*Victim's Details*",
+        "",
+        "1. Full Name & Father's Name: ",
+        "2. Date of Birth (DOB): ",
+        "3. Mobile Number: ",
+        "4. Photo of Aadhaar Card: ",
+        "5. Full Address, PIN Code & Concerned Police Station: ",
+        "",
+        "*Bank Account (From which amount was debited)*",
+        "6. Account Number: ",
+        "7. Bank Name: ",
+        "",
+        "*Suspect's Details*",
+        "8. Mobile Number / Account Number (if available): ",
+        "",
+        "*Transaction Details*",
+        "9. Transaction Screenshot (clearly showing UTR/Reference Number, Date & Amount): ",
+        "",
+        "*Additionally, please send a brief written application describing the type of cyber fraud that occurred.*"
+      ].join("\n");
+
+      // Select draft based on active language and safely encode for WhatsApp URL
+      const selectedMessage = currentLang === 'hi' ? hindiMessage : englishMessage;
+      const message = encodeURIComponent(selectedMessage);
+      window.open(`https://wa.me/918764874306?text=${message}`, '_blank', 'noopener,noreferrer');
     }
 
     // Complaint Letter Generation Logic
